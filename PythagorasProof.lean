@@ -21,20 +21,20 @@ theorem perpendicular_add (a b c d : ℝ)
 
 /-- A right angle at B: (A - B) dot (C - B) = 0.
     The squared length AC equals the sum of squared lengths AB and BC. -/
-theorem right_triangle (ax ay bx by cx cy : ℝ)
-    (right : (ax - bx) * (cx - bx) + (ay - by) * (cy - by) = 0) :
+theorem right_triangle (ax ay bx by_ cx cy : ℝ)
+    (right : (ax - bx) * (cx - bx) + (ay - by_) * (cy - by_) = 0) :
     normSq (ax - cx) (ay - cy) =
-      normSq (ax - bx) (ay - by) + normSq (cx - bx) (cy - by) := by
+      normSq (ax - bx) (ay - by_) + normSq (cx - bx) (cy - by_) := by
   unfold normSq
   calc
     (ax - cx) ^ 2 + (ay - cy) ^ 2 =
-      ((ax - bx) ^ 2 + (ay - by) ^ 2) +
-      ((cx - bx) ^ 2 + (cy - by) ^ 2) -
-      2 * ((ax - bx) * (cx - bx) + (ay - by) * (cy - by)) := by ring
-    _ = ((ax - bx) ^ 2 + (ay - by) ^ 2) +
-      ((cx - bx) ^ 2 + (cy - by) ^ 2) - 2 * 0 := by rw [right]
-    _ = ((ax - bx) ^ 2 + (ay - by) ^ 2) +
-      ((cx - bx) ^ 2 + (cy - by) ^ 2) := by ring
+      ((ax - bx) ^ 2 + (ay - by_) ^ 2) +
+      ((cx - bx) ^ 2 + (cy - by_) ^ 2) -
+      2 * ((ax - bx) * (cx - bx) + (ay - by_) * (cy - by_)) := by ring
+    _ = ((ax - bx) ^ 2 + (ay - by_) ^ 2) +
+      ((cx - bx) ^ 2 + (cy - by_) ^ 2) - 2 * 0 := by rw [right]
+    _ = ((ax - bx) ^ 2 + (ay - by_) ^ 2) +
+      ((cx - bx) ^ 2 + (cy - by_) ^ 2) := by ring
 
 /-- Numerical 3-4-5 check. -/
 example : normSq (3 : ℝ) 4 = 25 := by
