@@ -1,0 +1,30 @@
+name: Verify Lean
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies and precompiled mathlib
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Compile and inspect axiom dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build
+          lake env lean PythagorasProof.lean | tee proof-audit.txt
+          if grep -Eq 'sorryAx|declaration uses.*sorry' proof-audit.txt; then exit 1; fi
+          if grep -nE '(^|[^A-Za-z])(sorry|admit|axiom)([^A-Za-z]|$)' PythagorasProof.lean; then exit 1; fi
